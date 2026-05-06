@@ -1,0 +1,420 @@
+---
+title: "Goldilocks in the Exoplanets"
+subtitle: "Identifying Habitable ('Goldilocks') Exoplanets using Statistical and Machine Learning Methods"
+author: "Waqas Sardar"
+format: 
+  html:
+    toc: true
+    code-fold: true
+  pdf:
+    toc: true
+    number-sections: true
+editor: visual
+execute:
+  warning: false
+  message: false
+---
+
+## The Challenge
+
+### The Habitable Zone Predictor
+
+The habitable zone, or "Goldilocks zone," is the region around a star where temperatures are just right—not too hot, not too cold—for liquid water to exist on a planet's surface. It is a key concept in searching for life, as liquid water is essential for life as we know it. The zone's location depends on the star's size and brightness. For context, the Solar System’s habitable zone extends from just beyond Venus to roughly Mars, with Earth located near the centre.
+
+Although scientists use the habitable zone to prioritise finding Earth-sized, rocky exoplanets that might hold water, it does not guarantee life, nor does it guarantee a habitable planet. For example, Venus lies within the habitable zone but is uninhabitable due to a runaway greenhouse effect, while Mars is too cold due to its thin atmosphere. This highlights that location alone is insufficient for habitability.
+
+This project aims to identify exoplanets with Earth-like characteristics using observable variables such as radius, mass, equilibrium temperature, and stellar flux. A combination of statistical modelling and machine learning techniques is used to explore relationships in the data to identify promising candidates for habitability.
+
+## Data Collection and Preparation
+
+NASA maintains an Exoplanet Archive which can be accessed using an R package called exoplanets. This acts as an API, allowing data to be pulled directly into RStudio. In addition to exoplanets, the tidyverse library was also used to handle the data.
+
+```{r}
+#| warning: false
+#| message: false
+#| results: 'hide'
+library(exoplanets)
+library(tidyverse)
+
+# Fetch the main 'pscomppars' table (Planetary Systems Composite Parameters)
+exo_data <- exoplanets(table = "pscomppars")
+```
+
+The exoplanets library returned a comprehensive dataset with over 6000 rows and 600 columns. To focus the analysis, the more relevant features were selected:
+
+- Planet name
+
+- Orbital period
+
+- Radius (in Earth radii)
+
+- Mass (in Earth masses)
+
+- Equilibrium temperature (Kelvin)
+
+These variables were chosen because they directly relate to planetary composition and potential habitability. Rows with missing values in key variables (mass and radius) were removed, reducing the dataset to approximately 4400 observations. This ensured consistency for modelling but may introduce bias by excluding less well-studied planets.
+
+## The Mass-Radius Relationship
+
+### Power Laws
+
+Astronomical data often follows power laws as opposed to "normal distributions". When plotting the mass of planets, the distribution exhibits a sharp peak near zero and a very long tail. This results in a highly right-skewed distribution, similar to a Pareto-type heavy-tailed distribution. This is why applying Logarithmic scales is required to see anything useful in the data.
+
+The mass-radius relationship describes how an object's size changes with its mass and is often correlated through a power law, $M \propto R^\beta$, where $\beta$ signifies the internal structure and composition of a planet. This relationship implies that planetary mass scales as a power of radius $\beta$, where $\beta$ reflects internal structure and composition. If $\beta=2$ then M increases with the square of R (or its area) if $\beta=3$ then M scales with the cube of R (or its volume/density).
+
+The relationship between a planet's mass and its radius is used to calculate its composition.
+
+- Higher density - suggests rocky planets, similar to Earth
+
+- Lower density - suggests "puffy" gas giants, similar to Jupiter
+
+The large dataset had to be trimmed down to those features that would directly relate to planetary composition and potential habitability. Removing rows of missing data reduced the dataset to just under 4400 rows from over 6200 previously.
+
+```{r}
+# Selecting core features and renaming
+exo_clean <- exo_data %>%
+  select(
+    name = pl_name,
+    period = pl_orbper,      # Orbital period (days)
+    radius = pl_rade,        # Radius in Earth Radii
+    mass = pl_bmasse,       # Mass in Earth Masses
+    temp = pl_eqt           # Equilibrium Temp (Kelvin)
+  ) %>%
+  filter(!is.na(mass) & !is.na(radius)) # Remove planets missing key data
+```
+
+To accommodate for the power law, the data is transformed by taking the logarithm of each side to get the linear equation
+
+$$log(Radius)=β0​+β1​log(Mass)$$
+
+## Model Results
+
+```{r}
+# Create the model
+model <- lm(log10(radius) ~ log10(mass), data = exo_clean)
+
+# See the results
+summary(model)
+```
+
+A median residual around 0 suggests a good, unbiased model and most of the residuals (actual - predicted values) are small, which also supports the accuracy of the model. The large negative residual suggests the presence of outliers, which may correspond to planets with unusual compositions or measurement uncertainties. An extremely small p-value indicates the relationship is real and not down to random chance, so both coefficients are statistically significant.
+
+The intercept coefficient, which is the predicted value of log10(radius) when $log_{10}$(mass) = 0, ($log_{10}$(mass) = 0 –\> mass = 1) comes out at 0.0915.
+
+The slope coefficient, arguably the most important part, suggests that if mass increases by a factor of 10, radius increases by a factor of $10^{0.3549}$, so \~ 2.26.
+
+This follows the assertion that radius increases with mass but less than proportionally. It also implies a sub-linear relationship as the radius increases at a slower rate than the mass.
+
+Finally the R-squared value of 0.84 confirms mass and radius are strongly related in this dataset and the low residual standard error means the predictions are fairly close around the true values. A limitation of this model is that it assumes a single relationship across all planet types, despite known structural differences between rocky planets and gas giants.
+
+## Grouping Planets by Physical Characteristics
+
+### Machine Learning: Clustering
+
+With the trimmed down dataset, an unsupervised machine learning algorithm, K-Means clustering was applied. This allowed the algorithm to group planets into clusters that broadly align with known physical categories without being told what to look for. The two variables were standardised (mean = 0, std =1) to prevent one variable dominating the clustering over the other. The number of clusters (k = 3) was chosen based on domain knowledge of known planet categories (terrestrial, Neptune-like, gas giants), though no formal optimisation method (e.g. elbow method) was applied.
+
+```{r}
+# Prepare data for clustering (using Mass and Radius)
+cluster_data <- exo_clean %>% select(mass, radius) %>% scale()
+
+# Run K-Means to find 3 groups (e.g., Rocky, Neptune-like, Gas Giant)
+set.seed(123) 
+clusters <- kmeans(cluster_data, centers = 3)
+
+# Add the clusters back to your data for plotting
+exo_clean$cluster <- as.factor(clusters$cluster)
+
+# Plot the discovery!
+ggplot(exo_clean, aes(x = mass, y = radius, color = cluster)) +
+  geom_point(alpha = 0.6) + # tranparency setting to help with overlap
+  scale_x_log10() + scale_y_log10() + #log sclaes clearer patterns over large ranges
+  labs(title = "Machine Learning Discovery of Planet Types")
+```
+
+What this plot shows is the Terrestrial (rocky) Earth-like planets on the bottom-left in red. It starts with a very tight linear relationship at the bottom, this would be dense, solid planets with little to no atmosphere.
+
+The second cluster, in green, correspond to Gas Giants (Jovian planets). The flattening out of the curve around the 10-20 radii mark can be explained by the fact that gas is compressible. Eventually, adding more mass just makes the planet denser, not necessarily much larger.
+
+The final section on the end are the Brown Dwarfs. Large and on the verge of becoming stars. Some start to shrink in radius due to their own gravity crushing the gas even tighter. An effect known as electron degeneracy pressure prevents them from gravitational collapse.
+
+### Density Break
+
+There is a theory that once a planet reaches between 1.5 to 2.0 Earth Radii, it can no longer be purely rocky and will start to accumulate a massive gas envelope.
+
+```{r}
+# Filter for Earth-sized and Super-Earths
+rocky_planets <- exo_clean %>% filter(radius < 2)
+
+# Run a linear model
+rocky_model <- lm(log10(radius) ~ log10(mass), data = rocky_planets)
+
+# The 'Estimate' for log10(mass) tells you the power-law relationship
+summary(rocky_model)
+```
+
+After creating a new model based on smaller (rocky) planets, the residuals were smaller than before with a median close to 0 again.
+
+If a planet is a perfect sphere of constant density, the radius should be proportional to the cube root of the mass ($R∝M^{1/3}$ or 0.33 in log terms). From the model above it shows the slope coefficient as approximately 0.1972, ($R∝M^{0.197}$) so if mass increases by 10, radius will increase by $10^{0.197}$ \~ 1.57.
+
+The p-value and the RSE (residual standard error) confirm the significant relationship between the two variables and that the predictions for smaller planets are more accurate. One thing to note, however is that only around 45.6% of the variation is explained which could be down to the variations in composition of a rocky planet. The lower $R^2$ value (≈0.46) for the smaller rocky planets suggests that mass alone is insufficient to explain radius variation among rocky planets, likely due to differences in composition (e.g. iron vs silicate content). This indicates a less rigid relationship and yet the F-statistic value and the p-value both suggest the model is highly significant.
+
+Key takeaways would be: -
+
+- each planet type has its own relationship between radius and mass
+
+- rocky planets get denser as they gain mass, so the radius increases at a slower rate.
+
+### Machine Learning: Decision Tree
+
+Now, the clustering plot clearly shows a flattening curve in the line of plotted points so a Linear Regression isn't the best fit for the whole dataset.
+
+Instead a Decision Tree could provide further insight into the data.
+
+```{r}
+library(rpart.plot)
+
+# Build a tree to predict Radius based on Mass
+tree_model <- rpart(radius ~ mass, data = exo_clean)
+
+# Visualise the tree
+plot(tree_model)
+text(tree_model)
+rpart.plot(tree_model)
+```
+
+The regression tree has split the data in 3 parts. The tree splits the data based on mass thresholds:
+
+- less than 58$M_E$ separating small/medium planets from the giants
+
+- less than 111$M_E$ separating Neptune sized planets from the Saturn/Jupiter sized planets
+
+- less than 11$M_E$
+
+with 11.29 $M_E$ (where $M_E$ = Earth Masses) being the boundary between Sub-Neptune and Neptune sized planets. Any planet below this mark would struggle to hold onto a massive gas atmosphere and above it they begin to become gas dominated.
+
+A large cluster of planets (56% \~ 3360) are in the less than 11$M_E$ and average radius of 2 Earth Radii leaf node. On the other side are the Gas Giants with a mean Earth Radii of 13 and mass of over 111$M_E$ (28% \~ 1727).
+
+These thresholds align with known physical transitions, particularly the boundary (\~10 Earth masses) where planets begin retaining thick gaseous atmospheres.
+
+## The Habitable Zone
+
+Now that the planets have been separated by size/mass the next step would be to look for planets with a temperature that could make it habitable.
+
+Earth’s equilibrium temperature (\~255 K) excludes atmospheric effects such as the greenhouse effect, which raises the actual surface temperature to \~288 K. The temperature range (200–320 K) is a simplified proxy and does not account for atmospheric composition or pressure.
+
+```{r}
+candidates <- exo_clean %>%
+  filter(radius > 0.5 & radius < 1.5) %>% # Earth-sized
+  filter(temp > 200 & temp < 320)         # "Room temperature" range in Kelvin
+
+# How many planets fit the range?
+nrow(candidates)
+
+# View their names
+print(candidates$name)
+```
+
+So 28 planets appear to have Earth like potential (based on size, mass and temperature only) making them the most promising candidates from the list of 6000+.
+
+### Machine Learning: Random Forest
+
+A final machine learning model can be applied to further scrutinise the data as a single decision tree can commit to over-fitting by being too sensitive to specific data points. Random Forest builds an ensemble of decision trees using bootstrapped samples and random feature selection to reduce overfitting.
+
+```{r}
+library(randomForest)
+
+# Creating a 'label' for the machine to learn
+exo_clean$is_habitable <- as.factor(ifelse  
+                                    (exo_clean$radius > 0.5 & 
+                                     exo_clean$radius < 1.5 & 
+                                     exo_clean$temp > 200 & 
+                                     exo_clean$temp < 320, "Yes", "No"))
+
+# Train the Forest (Predicting 'is_habitable' using mass and temp)
+rf_model <- randomForest(is_habitable ~ mass + temp, 
+                         data = exo_clean, 
+                         na.action = na.omit, 
+                         importance = TRUE)
+
+# Which variable was more important for the prediction?
+importance(rf_model)
+```
+
+The results show that temperature (No: 56.7, Yes: 93.3) holds a higher importance than mass, suggesting that thermal conditions dominate the classification of habitability, though this is partly circular since temperature is used to define the label.
+
+```{r}
+# Add a flag to your main clean data
+exo_clean$candidate_status <- ifelse(exo_clean$name %in% candidates$name, "Candidate", "Other")
+
+# Plot them on the Mass-Radius chart
+ggplot(exo_clean, aes(x = mass, y = radius, color = candidate_status)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() + scale_y_log10() +
+  scale_color_manual(values = c("Candidate" = "red", "Other" = "grey")) +
+  theme_minimal() +
+  labs(title = "Where do the Habitable Candidates fit?",
+       subtitle = "Red dots represent the 28 discovered candidates")
+```
+
+The red dots in the replotted cluster model confirm the candidates for habitable planets all have
+
+- a low radius (0.8 - 1.5 Earth radii)
+
+- low mass, mostly between 1 and 10 Earth masses
+
+It also has a clear uninhabitable range, the grey cloud above the red dots. Even if these planets had the perfect temperature their crushing gravity and lack of a solid surface would make them uninhabitable.
+
+## The 'True Goldilocks' Planets
+
+One final variable to consider is insolation flux, or incoming solar radiation, is the measure of solar power per unit area $(W/m^2)$ reaching a surface, usually the top of the atmosphere or Earth's surface. It essentially measures how much energy the planet gets from its star compared to Earth. If Earth receives 1$S_{\oplus}$ then Venus receives approximately 1.9$S_{\oplus}$ so too hot and Mars receives around 0.4$S_{\oplus}$ so too cold.
+
+The "Goldilocks Zone" is usually considered to be between 0.25 and 2.2 times the light Earth receives. By inserting flux into the dataset and then filtering by it, the planets are being separated by how much energy is hitting the atmosphere, a physical measurement not just by looking at how 'hot' a planet is, which is model-derived and calculated. The physical measurement is used to prioritise which planets the James Webb Telescope (JWST) is pointed towards by NASA. In data science when there are two different ways to filter a "Goldilocks" zone, the strongest candidates are ones that appear on both lists.
+
+```{r}
+# Adding Insolation Flux as a variable to the dataset
+goldilocks_candidates <- exo_data %>%
+  select(name = pl_name, 
+         radius = pl_rade, 
+         mass = pl_bmasse, 
+         flux = pl_insol, 
+         temp = pl_eqt) %>%
+  filter(
+    radius > 0.5 & radius < 1.6,   # Earth-sized to Super-Earth
+    flux > 0.25 & flux < 2.2       # Receiving "Goldilocks" levels of light
+  )
+
+nrow(goldilocks_candidates)
+
+# Finding the planets in both lists created
+elite_candidates <- intersect(candidates$name, goldilocks_candidates$name)
+
+# How many are in both?
+length(elite_candidates)
+
+# Print the names of the most Earth-like planets in the known universe
+print(elite_candidates)
+```
+
+So the new list contains 36 planets when the previous had 28. The difference is likely caused by the method of calculation:
+
+1.  Equilibrium Temperature is a calculated estimate and often assumes how reflective the planet is. If it assumes the planet is very reflective, the calculated temperature drops.
+2.  Insolation Flux: is a rawer physical measurement. It only considers how much light hits the top of the atmosphere based on the star's brightness and the planet's distance from it, $S \propto \frac{L}{d^2}$
+
+Measuring Flux allows for the capture of planets that might have been just outside the temperature boundaries set but are receiving an Earth-like amount of energy. The 24 planets named are the 'elite' planets that appear on both lists created.
+
+### Flux v Mass
+
+If the planets are plotted by how much light they get (x) versus how big they are (y) it should show how special they are. This follows the inverse-square law, meaning small changes in orbital distance can significantly affect received energy.
+
+```{r}
+# Flag the 36 Goldilocks planets
+exo_clean_flux <- exo_data %>%
+  mutate(status = ifelse(pl_name %in% goldilocks_candidates$name, "Goldilocks", "Other")) %>%
+  filter(!is.na(pl_insol) & !is.na(pl_rade))
+
+ggplot(exo_clean_flux, aes(x = pl_insol, y = pl_rade, color = status)) +
+  geom_point(alpha = 0.4) +
+  scale_x_log10() + 
+  geom_vline(xintercept = c(0.25, 2.2), linetype = "dashed", color = "darkgreen") +
+  annotate("text", x = 0.7, y = 50, label = "The Goldilocks Zone", color = "darkgreen") +
+  labs(title = "The Solar Energy vs. Size Distribution",
+       x = "Insolation Flux (Earth = 1.0)",
+       y = "Planet Radius (Earth = 1.0)") +
+  theme_minimal()
+```
+
+The small cluster of red dots amongst the green ones sit within the dashed lines, the defined habitable region and almost flat against the x axis. These clusters highlight both the rarity and the narrow parameter space of Earth-like conditions within the observed exoplanet population.
+
+### Star Analysis
+
+Now that the list of most habitable planets has been narrowed down to 24, it's probably worth looking at the type of stars they orbit. Stars like our Sun are classified as G-type stars and Red Dwarfs, smaller, cooler and more common stars are M-type stars. The full spectral classification ranging, O, B, A, F, G, K, M with O being the hottest and M the coolest.
+
+```{r}
+# Join candidates back with the original star data
+star_analysis <- exo_data %>%
+  filter(pl_name %in% goldilocks_candidates$name) %>%
+  select(name = pl_name, star_type = st_spectype, star_teff = st_teff)
+
+# See the count of star types
+table(star_analysis$star_type)
+```
+
+Interpreting the results
+
+- The letter represents the star type, in this case M and K and is an indicator of size, small and temperature, M \~ 2400-3700K with K being slightly warmer.
+
+- The numbers (0-9) are a sub-classification, the higher the number the hotter the star
+
+- The 'V' is the roman numeral so stands for 5. In astronomy this means that the star is in the prime of its life, like our Sun.
+
+So the 24 planets, bar one, are essentially orbiting red dwarfs all in their prime and at various temperatures within their approximate range. This suggests observational bias as these stars are easier for detecting small planets. However, such systems may present challenges for habitability due to stellar activity such as
+
+- Stellar flares
+
+- Tidal locking
+
+- Radiation exposure
+
+What this means is that instead of finding Earth 2.0 the list consists of 'Exo-Earths' orbiting Red Dwarfs.
+
+### The Elite and their Stars
+
+The table below summarises the data for the list of Elite candidates, including their star type.
+
+```{r}
+final_summary <- exo_data %>%
+  filter(pl_name %in% goldilocks_candidates$name) %>%
+  select(name = pl_name, 
+         star = st_spectype, 
+         planet_radius = pl_rade, 
+         orbital_period = pl_orbper) %>%
+  arrange(planet_radius) # Sort by size
+
+# Save this as your final discovery list
+write.csv(final_summary, "Elite_Exoplanet_Candidates.csv")
+#View(final_summary)
+```
+
+```{r}
+#| label: tbl-candidates
+#| tbl-cap: "The 36 High-Confidence Habitable Candidates"
+
+library(knitr)
+library(kableExtra)
+
+# Display the table in the report
+kable(final_summary) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"))
+```
+
+In the NASA Exoplanet Archive, the Orbital Period is measured in Earth Days, so the top planet, Proxima Cen d orbits its star in just 5.12 days. The star's smaller size and cooler temperature, when compared to the Sun, allow for the shorter distance between it and the planet, which means a much shorter 'year'. To stay in that habitable warmth without being ejected from orbit or falling into the star, the planet needs to travel at incredible speeds in a very tight circle.
+
+- The TRAPPIST-1 system includes four planets (d, e,f and g) from the same system with extremely short orbital periods ranging from 4 to 12 days, which are packed very closely together, visible from the surface of one to the other.
+
+- Kepler-62 f has an orbital period of 267 days. This will be down to its star being a K-type, larger and warmer than M-type planets, so the habitable zone is further out.
+
+## Conclusion
+
+Overall, this analysis demonstrates that combining statistical modelling with machine learning can create a powerful framework to identify candidate habitable exoplanets.
+
+Key findings include:
+
+- A strong but non-linear mass–radius relationship
+
+- Distinct clustering of planetary types
+
+- A clear transition between rocky and gas-dominated planets
+
+- Identification of 24 high-priority habitable candidates
+
+However, habitability remains a complex, multi-dimensional problem requiring additional factors that weren't considered in the project such as:
+
+- Atmospheric composition
+
+- Magnetic fields
+
+- Geological activity
+
+- Stellar variability
+
+Incorporating these factors would significantly improve the reliability of habitability predictions and provide a more comprehensive framework for future exoplanet studies.

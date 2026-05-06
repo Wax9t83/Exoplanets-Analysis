@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Waqas Sardar">
+
+<title>Goldilocks in the Exoplanets</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Exoplanets_Analysis_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Exoplanets_Analysis_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Exoplanets_Analysis_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Exoplanets_Analysis_files/libs/quarto-html/popper.min.js"></script>
+<script src="Exoplanets_Analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Exoplanets_Analysis_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Exoplanets_Analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Exoplanets_Analysis_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Exoplanets_Analysis_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Exoplanets_Analysis_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Exoplanets_Analysis_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="Exoplanets_Analysis_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="Exoplanets_Analysis_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-challenge" id="toc-the-challenge" class="nav-link active" data-scroll-target="#the-challenge">The Challenge</a>
+  <ul class="collapse">
+  <li><a href="#the-habitable-zone-predictor" id="toc-the-habitable-zone-predictor" class="nav-link" data-scroll-target="#the-habitable-zone-predictor">The Habitable Zone Predictor</a></li>
+  </ul></li>
+  <li><a href="#data-collection-and-preparation" id="toc-data-collection-and-preparation" class="nav-link" data-scroll-target="#data-collection-and-preparation">Data Collection and Preparation</a></li>
+  <li><a href="#the-mass-radius-relationship" id="toc-the-mass-radius-relationship" class="nav-link" data-scroll-target="#the-mass-radius-relationship">The Mass-Radius Relationship</a>
+  <ul class="collapse">
+  <li><a href="#power-laws" id="toc-power-laws" class="nav-link" data-scroll-target="#power-laws">Power Laws</a></li>
+  </ul></li>
+  <li><a href="#model-results" id="toc-model-results" class="nav-link" data-scroll-target="#model-results">Model Results</a></li>
+  <li><a href="#grouping-planets-by-physical-characterisitcs" id="toc-grouping-planets-by-physical-characterisitcs" class="nav-link" data-scroll-target="#grouping-planets-by-physical-characterisitcs">Grouping Planets by Physical Characterisitcs</a>
+  <ul class="collapse">
+  <li><a href="#machine-learning-clustering" id="toc-machine-learning-clustering" class="nav-link" data-scroll-target="#machine-learning-clustering">Machine Learning: Clustering</a></li>
+  <li><a href="#density-break" id="toc-density-break" class="nav-link" data-scroll-target="#density-break">Density Break</a></li>
+  <li><a href="#machine-learning-decision-tree" id="toc-machine-learning-decision-tree" class="nav-link" data-scroll-target="#machine-learning-decision-tree">Machine Learning: Decision Tree</a></li>
+  </ul></li>
+  <li><a href="#the-habitable-zone" id="toc-the-habitable-zone" class="nav-link" data-scroll-target="#the-habitable-zone">The Habitable Zone</a>
+  <ul class="collapse">
+  <li><a href="#machine-learning-random-forest" id="toc-machine-learning-random-forest" class="nav-link" data-scroll-target="#machine-learning-random-forest">Machine Learning: Random Forest</a></li>
+  </ul></li>
+  <li><a href="#the-true-goldilocks-planets" id="toc-the-true-goldilocks-planets" class="nav-link" data-scroll-target="#the-true-goldilocks-planets">The ‘True Goldilocks’ Planets</a>
+  <ul class="collapse">
+  <li><a href="#flux-v-mass" id="toc-flux-v-mass" class="nav-link" data-scroll-target="#flux-v-mass">Flux v Mass</a></li>
+  <li><a href="#the-elite-and-their-stars" id="toc-the-elite-and-their-stars" class="nav-link" data-scroll-target="#the-elite-and-their-stars">The Elite and their Stars</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="Exoplanets_Analysis.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Goldilocks in the Exoplanets</h1>
+<p class="subtitle lead">Identifying Habitable (‘Goldilocks’) Exoplanets using Statistical and Machine Learning Methods</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Waqas Sardar </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-challenge" class="level2">
+<h2 class="anchored" data-anchor-id="the-challenge">The Challenge</h2>
+<section id="the-habitable-zone-predictor" class="level3">
+<h3 class="anchored" data-anchor-id="the-habitable-zone-predictor">The Habitable Zone Predictor</h3>
+<p>The habitable zone, or “Goldilocks zone,” is the region around a star where temperatures are just right—not too hot, not too cold—for liquid water to exist on a planet’s surface. It is a key concept in searching for life, as liquid water is essential for life as we know it. The zone’s location depends on the star’s size and brightness. For context, the Solar System’s habitable zone extends from just beyond Venus to roughly Mars, with Earth located near the centre.</p>
+<p>Scientists use the habitable zone to prioritise finding Earth-sized, rocky exoplanets that might hold water, however being in this zone does not guarantee life, nor does it guarantee a habitable planet. For example, Venus lies within the habitable zone but is uninhabitable due to a runaway greenhouse effect, while Mars is too cold due to its thin atmosphere. This highlights that location alone is insufficient for habitability.</p>
+<p>This project aims to identify exoplanets with Earth-like characteristics using observable variables such as radius, mass, equilibrium temperature, and stellar flux. A combination of statistical modelling and machine learning techniques is used to explore relationships in the data to identify promising candidates for habitability.</p>
+</section>
+</section>
+<section id="data-collection-and-preparation" class="level2">
+<h2 class="anchored" data-anchor-id="data-collection-and-preparation">Data Collection and Preparation</h2>
+<p>NASA maintains an Exoplanet Archive which can be connected to using an R package called exoplanets. This acts as an API, pulling data directly into RStudio. In addition to exoplanets, the tidyverse library was also used to handle the data.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(exoplanets)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Fetch the main 'pscomppars' table (Planetary Systems Composite Parameters)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>exo_data <span class="ot">&lt;-</span> <span class="fu">exoplanets</span>(<span class="at">table =</span> <span class="st">"pscomppars"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The exoplanets library returned a comprehensive dataset with over 6000 rows and 600 columns. To focus the analysis, the more relevant features were selected:</p>
+<ul>
+<li><p>Planet name</p></li>
+<li><p>Orbital period</p></li>
+<li><p>Radius (in Earth radii)</p></li>
+<li><p>Mass (in Earth masses)</p></li>
+<li><p>Equilibrium temperature (Kelvin)</p></li>
+</ul>
+<p>These variables were chosen because they directly relate to planetary composition and potential habitability. Rows with missing values in key variables (mass and radius) were removed, reducing the dataset to approximately 4400 observations. This ensured consistency for modelling but may introduce bias by excluding less well-studied planets.</p>
+</section>
+<section id="the-mass-radius-relationship" class="level2">
+<h2 class="anchored" data-anchor-id="the-mass-radius-relationship">The Mass-Radius Relationship</h2>
+<section id="power-laws" class="level3">
+<h3 class="anchored" data-anchor-id="power-laws">Power Laws</h3>
+<p>Astronomical data often follows Power Laws as opposed to “Normal Distributions”. When plotting the mass of planets, the outline will start with a huge spike near zero and a very long tail. This results in a highly right-skewed distribution, similar to a Pareto-type heavy-tailed distribution. This is why applying Logarithmic scales is required to see anything useful in the data.</p>
+<p>The mass-radius relationship describes how an object’s size changes with its mass and is often correlated through a power law, <span class="math inline">\(M \propto R^\beta\)</span>, where <span class="math inline">\(\beta\)</span> signifies the internal structure and composition of a planet. This relationship implies that planetary mass scales with radius raised to a power <span class="math inline">\(\beta\)</span>, where <span class="math inline">\(\beta\)</span> reflects internal structure and composition. If <span class="math inline">\(\beta=2\)</span> then M increases with the square of R (or it’s area) if <span class="math inline">\(\beta=3\)</span> then M scales with the cube of R (or it’s volume/density).</p>
+<p>The relationship between a planet’s mass and its radius is used to calculate its composition.</p>
+<ul>
+<li><p>Higher density - suggests rocky planets, similar to Earth</p></li>
+<li><p>Lower density - suggests “puffy” gas giants, similar to Jupiter</p></li>
+</ul>
+<p>The large dataset had to be trimmed down to those features that would directly relate to planetary composition and potential habitability. Removing rows of missing data reduced the dataset to just under 4400 rows from over 6200 previously.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Selecting core features and renaming</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>exo_clean <span class="ot">&lt;-</span> exo_data <span class="sc">%&gt;%</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> pl_name,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">period =</span> pl_orbper,      <span class="co"># Orbital period (days)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">radius =</span> pl_rade,        <span class="co"># Radius in Earth Radii</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">mass =</span> pl_bmasse,       <span class="co"># Mass in Earth Masses</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">temp =</span> pl_eqt           <span class="co"># Equilibrium Temp (Kelvin)</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(mass) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(radius)) <span class="co"># Remove planets missing key data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>To accommodate for the power law, the data is transformed by taking the logarithm of each side to get the linear equation</p>
+<p><span class="math display">\[log(Radius)=β0​+β1​log(Mass)\]</span></p>
+</section>
+</section>
+<section id="model-results" class="level2">
+<h2 class="anchored" data-anchor-id="model-results">Model Results</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create the model</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log10</span>(radius) <span class="sc">~</span> <span class="fu">log10</span>(mass), <span class="at">data =</span> exo_clean)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># See the results</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = log10(radius) ~ log10(mass), data = exo_clean)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.30446 -0.08040 -0.00433  0.07809  0.64808 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 0.092573   0.003339   27.73   &lt;2e-16 ***
+log10(mass) 0.354772   0.001944  182.50   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.1596 on 6202 degrees of freedom
+Multiple R-squared:  0.843, Adjusted R-squared:  0.843 
+F-statistic: 3.33e+04 on 1 and 6202 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>A median residual around 0 suggests a good, unbiased model and most of the residuals (actual - predicted values) are small, which also supports the accuracy of the model. The large negative residual suggests the presence of outliers, which may correspond to planets with unusual compositions or measurement uncertainties. An extremely small p-value indicates the relationship is real and not down to random chance, so both coefficients are statistically significant.</p>
+<p>The intercept coefficient, which is the predicted value of log10(radius) when <span class="math inline">\(log_{10}\)</span>(mass) = 0, (<span class="math inline">\(log_{10}\)</span>(mass) = 0 –&gt; mass = 1) comes out at 0.0915.</p>
+<p>The slope coefficient, arguably the most important part, suggests that if mass increases by a factor of 10, radius increases by a factor of <span class="math inline">\(10^{0.3549}\)</span>, so ~ 2.26.</p>
+<p>This follows the assertion that radius increases with mass but less than proportionally. It also implies a sub-linear relationship as the radius increases at a slower rate than the mass.</p>
+<p>Finally the R-squared value of 0.84 confirms mass and radius are strongly related in this dataset and the low residual standard error means the predictions are fairly close around the true values. A limitation of this model is that it assumes a single relationship across all planet types, despite known structural differences between rocky planets and gas giants.</p>
+</section>
+<section id="grouping-planets-by-physical-characterisitcs" class="level2">
+<h2 class="anchored" data-anchor-id="grouping-planets-by-physical-characterisitcs">Grouping Planets by Physical Characterisitcs</h2>
+<section id="machine-learning-clustering" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-clustering">Machine Learning: Clustering</h3>
+<p>With the trimmed down dataset, an unsupervised machine learning algorithm, K-Means clustering was applied. This allowed the algorithm to group planets into clusters that broadly align with known physical categories without being told what to look for. The two variables were standardised (mean = 0, std =1) to prevent one variable dominating the clustering over the other. The number of clusters (k = 3) was chosen based on domain knowledge of known planet categories (terrestrial, Neptune-like, gas giants), though no formal optimisation method (e.g.&nbsp;elbow method) was applied.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare data for clustering (using Mass and Radius)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>cluster_data <span class="ot">&lt;-</span> exo_clean <span class="sc">%&gt;%</span> <span class="fu">select</span>(mass, radius) <span class="sc">%&gt;%</span> <span class="fu">scale</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run K-Means to find 3 groups (e.g., Rocky, Neptune-like, Gas Giant)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>) </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>clusters <span class="ot">&lt;-</span> <span class="fu">kmeans</span>(cluster_data, <span class="at">centers =</span> <span class="dv">3</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the clusters back to your data for plotting</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>exo_clean<span class="sc">$</span>cluster <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(clusters<span class="sc">$</span>cluster)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the discovery!</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(exo_clean, <span class="fu">aes</span>(<span class="at">x =</span> mass, <span class="at">y =</span> radius, <span class="at">color =</span> cluster)) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span> <span class="co"># tranparency setting to help with overlap</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span> <span class="fu">scale_y_log10</span>() <span class="sc">+</span> <span class="co">#log sclaes clearer patterns over large ranges</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Machine Learning Discovery of Planet Types"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exoplanets_Analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>What this plot shows is the Terrestrial (rocky) Earth-like planets on the bottom-left in red. It starts with a very tight linear relationship at the bottom, this would be dense, solid planets with little to no atmosphere.</p>
+<p>The second cluster, in green, correspond to Gas Giants (Jovian planets). The flattening out of the curve around the 10-20 radii mark can be explained by the fact that gas is compressible. Eventually, adding more mass just makes the planet denser, not necessarily much larger.</p>
+<p>The final section on the end are the Brown Dwarfs. Large and on the verge of becoming stars. Some start to shrink in radius due to their own gravity crushing the gas even tighter. An effect known as electron degeneracy pressure prevents them from gravitational collapse.</p>
+</section>
+<section id="density-break" class="level3">
+<h3 class="anchored" data-anchor-id="density-break">Density Break</h3>
+<p>There is a theory that once a planet reaches between 1.5 to 2.0 Earth Radii, it can no longer be purely rocky and will start to accumulate a massive gas envelope.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter for Earth-sized and Super-Earths</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>rocky_planets <span class="ot">&lt;-</span> exo_clean <span class="sc">%&gt;%</span> <span class="fu">filter</span>(radius <span class="sc">&lt;</span> <span class="dv">2</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run a linear model</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>rocky_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log10</span>(radius) <span class="sc">~</span> <span class="fu">log10</span>(mass), <span class="at">data =</span> rocky_planets)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># The 'Estimate' for log10(mass) tells you the power-law relationship</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rocky_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = log10(radius) ~ log10(mass), data = rocky_planets)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-0.74301 -0.03951  0.00815  0.05910  0.23126 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 0.056266   0.002930   19.20   &lt;2e-16 ***
+log10(mass) 0.197502   0.005129   38.51   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 0.08956 on 1765 degrees of freedom
+Multiple R-squared:  0.4566,    Adjusted R-squared:  0.4563 
+F-statistic:  1483 on 1 and 1765 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>After creating a new model based on smaller (rocky) planets, the residuals were smaller than before with a median close to 0 again.</p>
+<p>If a planet is a perfect sphere of constant density, the radius should be proportional to the cube root of the mass (<span class="math inline">\(R∝M^{1/3}\)</span> or 0.33 in log terms). From the model above it shows the slope coefficient as approximately 0.1972, (<span class="math inline">\(R∝M^{0.197}\)</span>) so if mass increases by 10, radius will increase by <span class="math inline">\(10^{0.197}\)</span> ~ 1.57.</p>
+<p>The p-value and the RSE (residual standard error) confirm the significant relationship between the two variables and that the predictions for smaller planets are more accurate. One thing to note, however is that only around 45.6% of the variation is explained which could be down to the variations in composition of a rocky planet. The lower <span class="math inline">\(R^2\)</span> value (≈0.46) for the smaller rocky planets suggests that mass alone is insufficient to explain radius variation among rocky planets, likely due to differences in composition (e.g.&nbsp;iron vs silicate content). This indicates a less rigid relationship and yet the F-statistic value and the p-value both suggest the model is highly significant.</p>
+<p>Key takeaways would be: -</p>
+<ul>
+<li><p>each planet type has its own relationship between radius and mass</p></li>
+<li><p>rocky planets get denser as they gain mass, so the radius increases at a slower rate.</p></li>
+</ul>
+</section>
+<section id="machine-learning-decision-tree" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-decision-tree">Machine Learning: Decision Tree</h3>
+<p>Now, the clustering plot clearly shows a flattening curve in the line of plotted points so a Linear Regression isn’t the best fit for the whole dataset.</p>
+<p>Instead a Decision Tree could provide further insight into the data.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rpart.plot)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Build a tree to predict Radius based on Mass</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>tree_model <span class="ot">&lt;-</span> <span class="fu">rpart</span>(radius <span class="sc">~</span> mass, <span class="at">data =</span> exo_clean)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise the tree</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(tree_model)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(tree_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exoplanets_Analysis_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rpart.plot</span>(tree_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exoplanets_Analysis_files/figure-html/unnamed-chunk-6-2.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The regression tree has split the data in 3 parts. The tree splits the data based on mass thresholds:</p>
+<ul>
+<li><p>less than 58<span class="math inline">\(M_E\)</span> separating small/medium planets from the giants</p></li>
+<li><p>less than 111<span class="math inline">\(M_E\)</span> separating Neptune sized planets from the Saturn/Jupiter sized planets</p></li>
+<li><p>less than 11<span class="math inline">\(M_E\)</span></p></li>
+</ul>
+<p>with 11.29 <span class="math inline">\(M_E\)</span> (where <span class="math inline">\(M_E\)</span> = Earth Masses) being the boundary between Sub-Neptune and Neptune sized planets. Any planet below this mark would struggle to hold onto a massive gas atmosphere and above it they begin to become gas dominated.</p>
+<p>A large cluster of planets (56% ~ 3360) are in the less than 11<span class="math inline">\(M_E\)</span> and average radius of 2 Earth Radii leaf node. On the other side are the Gas Giants with a mean Earth Radii of 13 and mass of over 111<span class="math inline">\(M_E\)</span> (28% ~ 1727).</p>
+<p>These thresholds align with known physical transitions, particularly the boundary (~10 Earth masses) where planets begin retaining thick gaseous atmospheres.</p>
+</section>
+</section>
+<section id="the-habitable-zone" class="level2">
+<h2 class="anchored" data-anchor-id="the-habitable-zone">The Habitable Zone</h2>
+<p>Now that the planets have been separated by size/mass the next step would be to look for planets with a temperature that could make it habitable.</p>
+<p>Earth’s equilibrium temperature (~255 K) excludes atmospheric effects such as the greenhouse effect, which raises the actual surface temperature to ~288 K. The temperature range (200–320 K) is a simplified proxy and does not account for atmospheric composition or pressure.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>candidates <span class="ot">&lt;-</span> exo_clean <span class="sc">%&gt;%</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(radius <span class="sc">&gt;</span> <span class="fl">0.5</span> <span class="sc">&amp;</span> radius <span class="sc">&lt;</span> <span class="fl">1.5</span>) <span class="sc">%&gt;%</span> <span class="co"># Earth-sized</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(temp <span class="sc">&gt;</span> <span class="dv">200</span> <span class="sc">&amp;</span> temp <span class="sc">&lt;</span> <span class="dv">320</span>)         <span class="co"># "Room temperature" range in Kelvin</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># How many planets fit the range?</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(candidates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 28</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># View their names</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(candidates<span class="sc">$</span>name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Teegarden's Star b" "TOI-700 e"          "K2-3 d"            
+ [4] "L 98-59 f"          "LP 890-9 c"         "Teegarden's Star c"
+ [7] "TOI-2095 c"         "Kepler-138 e"       "GJ 1132 c"         
+[10] "GJ 1002 b"          "Kepler-1126 c"      "TOI-700 d"         
+[13] "Kepler-442 b"       "Kepler-445 d"       "Gliese 12 b"       
+[16] "TRAPPIST-1 d"       "TRAPPIST-1 e"       "TRAPPIST-1 f"      
+[19] "Proxima Cen d"      "Kepler-186 e"       "Proxima Cen b"     
+[22] "Kepler-62 f"        "Ross 128 b"         "Kepler-1649 b"     
+[25] "Kepler-1649 c"      "Wolf 1069 b"        "Kepler-1229 b"     
+[28] "Kepler-438 b"      </code></pre>
+</div>
+</div>
+<p>So 28 planets appear to have Earth like potential (based on size, mass and temperature only) making them the most promising candidates from the list of 6000+.</p>
+<section id="machine-learning-random-forest" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-random-forest">Machine Learning: Random Forest</h3>
+<p>A final machine learning model can be applied to further scrutinise the data as a single decision tree can commit to over-fitting by being too sensitive to specific data points. Random Forest builds an ensemble of decision trees using bootstrapped samples and random feature selection to reduce overfitting.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a 'label' for the machine to learn</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>exo_clean<span class="sc">$</span>is_habitable <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(ifelse  </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>                                    (exo_clean<span class="sc">$</span>radius <span class="sc">&gt;</span> <span class="fl">0.5</span> <span class="sc">&amp;</span> </span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>                                     exo_clean<span class="sc">$</span>radius <span class="sc">&lt;</span> <span class="fl">1.5</span> <span class="sc">&amp;</span> </span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>                                     exo_clean<span class="sc">$</span>temp <span class="sc">&gt;</span> <span class="dv">200</span> <span class="sc">&amp;</span> </span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>                                     exo_clean<span class="sc">$</span>temp <span class="sc">&lt;</span> <span class="dv">320</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span>))</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Train the Forest (Predicting 'is_habitable' using mass and temp)</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(is_habitable <span class="sc">~</span> mass <span class="sc">+</span> temp, </span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>                         <span class="at">data =</span> exo_clean, </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>                         <span class="at">na.action =</span> na.omit, </span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                         <span class="at">importance =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Which variable was more important for the prediction?</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="fu">importance</span>(rf_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>           No      Yes MeanDecreaseAccuracy MeanDecreaseGini
+mass 52.24523 66.09789             72.37629         26.32938
+temp 56.68971 94.53286             80.29042         28.97926</code></pre>
+</div>
+</div>
+<p>The results show that temperature (No: 56.7, Yes: 93.3) holds a higher importance than mass, suggesting that thermal conditions dominate the classification of habitability, though this is partly circular since temperature is used to defin the label.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a flag to your main clean data</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>exo_clean<span class="sc">$</span>candidate_status <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(exo_clean<span class="sc">$</span>name <span class="sc">%in%</span> candidates<span class="sc">$</span>name, <span class="st">"Candidate"</span>, <span class="st">"Other"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot them on the Mass-Radius chart</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(exo_clean, <span class="fu">aes</span>(<span class="at">x =</span> mass, <span class="at">y =</span> radius, <span class="at">color =</span> candidate_status)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span> <span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Candidate"</span> <span class="ot">=</span> <span class="st">"red"</span>, <span class="st">"Other"</span> <span class="ot">=</span> <span class="st">"grey"</span>)) <span class="sc">+</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Where do the Habitable Candidates fit?"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Red dots represent the 28 discovered candidates"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exoplanets_Analysis_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The red dots in the replotted cluster model confirm the candidates for habitable planets all have</p>
+<ul>
+<li><p>a low radius (0.8 - 1.5 Earth radii)</p></li>
+<li><p>low mass, mostly between 1 and 10 Earth masses</p></li>
+</ul>
+<p>It also has a clear uninhabitable range, the grey cloud above the red dots. Even if these planets had the perfect temperature their crushing gravity and lack of a solid surface would make them uninhabitable.</p>
+</section>
+</section>
+<section id="the-true-goldilocks-planets" class="level2">
+<h2 class="anchored" data-anchor-id="the-true-goldilocks-planets">The ‘True Goldilocks’ Planets</h2>
+<p>One final variable to consider is insolation flux or incoming solar radiation is the measure of solar power per unit area <span class="math inline">\((W/m^2)\)</span> reaching a surface, usually the top of the atmosphere or Earth’s surface. It essentially measures how much energy the planet gets from its star compared to Earth. If Earth is, 1<span class="math inline">\(S_{\oplus}\)</span> then Venus is, 1.9<span class="math inline">\(S_{\oplus}\)</span> so too hot and Mars is 0.4<span class="math inline">\(S_{\oplus}\)</span> so too cold.</p>
+<p>The “Goldilocks Zone” is usually considered to be between 0.25 and 2.2 times the light Earth receives. By inserting flux into the dataset and then filtering by it, the planets are being separated by how much energy is hitting the atmosphere, a physical measurement not just by looking at how ‘hot’ a planet is, which is calculated. The physical measurement is used to prioritise which planets the James Webb Telescope (JWST) is pointed towards by NASA. In data science when there are two different ways to filter a “Goldilocks” zone, the strongest candidates are ones that appear on both lists.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding Insolation Flux as a variable to the dataset</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>goldilocks_candidates <span class="ot">&lt;-</span> exo_data <span class="sc">%&gt;%</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">name =</span> pl_name, </span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">radius =</span> pl_rade, </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">mass =</span> pl_bmasse, </span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">flux =</span> pl_insol, </span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>         <span class="at">temp =</span> pl_eqt) <span class="sc">%&gt;%</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    radius <span class="sc">&gt;</span> <span class="fl">0.5</span> <span class="sc">&amp;</span> radius <span class="sc">&lt;</span> <span class="fl">1.6</span>,   <span class="co"># Earth-sized to Super-Earth</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    flux <span class="sc">&gt;</span> <span class="fl">0.25</span> <span class="sc">&amp;</span> flux <span class="sc">&lt;</span> <span class="fl">2.2</span>       <span class="co"># Receiving "Goldilocks" levels of light</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(goldilocks_candidates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 36</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Finding the planets in both lists created</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>elite_candidates <span class="ot">&lt;-</span> <span class="fu">intersect</span>(candidates<span class="sc">$</span>name, goldilocks_candidates<span class="sc">$</span>name)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># How many are in both?</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(elite_candidates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 24</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the names of the most Earth-like planets in the known universe</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(elite_candidates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Teegarden's Star b" "TOI-700 e"          "K2-3 d"            
+ [4] "L 98-59 f"          "LP 890-9 c"         "Teegarden's Star c"
+ [7] "TOI-2095 c"         "Kepler-138 e"       "GJ 1002 b"         
+[10] "Kepler-1126 c"      "TOI-700 d"          "Kepler-442 b"      
+[13] "Gliese 12 b"        "TRAPPIST-1 d"       "TRAPPIST-1 e"      
+[16] "TRAPPIST-1 f"       "Proxima Cen d"      "Proxima Cen b"     
+[19] "Kepler-62 f"        "Ross 128 b"         "Kepler-1649 c"     
+[22] "Wolf 1069 b"        "Kepler-1229 b"      "Kepler-438 b"      </code></pre>
+</div>
+</div>
+<p>So the new list contains 36 planets when the previous had 28. The difference is likely caused by the method of calculation:</p>
+<ol type="1">
+<li>Equilibrium Temperature is a calculated estimate and often assumes how reflective the planet is. If it assumes the planet is very reflective, the calculated temperature drops.</li>
+<li>Insolation Flux: is a rawer physical measurement. It only considers how much light hits the top of the atmosphere based on the star’s brightness and the planet’s distance from it, <span class="math inline">\(S \propto \frac{L}{d^2}\)</span></li>
+</ol>
+<p>Measuring Flux allows for the capture of planets that might have been just outside the temperature boundaries set but are receiving an Earth-like amount of energy. The 24 planets named are the ‘elite’ planets that appear on both lists created.</p>
+<section id="flux-v-mass" class="level3">
+<h3 class="anchored" data-anchor-id="flux-v-mass">Flux v Mass</h3>
+<p>If the planets are plotted by how much light they get (x) versus how big they are (y) it should show how special they are. This follows the inverse-square law, meaning small changes in orbital distance can significantly affect received energy.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flag the 36 Goldilocks planets</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>exo_clean_flux <span class="ot">&lt;-</span> exo_data <span class="sc">%&gt;%</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">status =</span> <span class="fu">ifelse</span>(pl_name <span class="sc">%in%</span> goldilocks_candidates<span class="sc">$</span>name, <span class="st">"Goldilocks"</span>, <span class="st">"Other"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(pl_insol) <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(pl_rade))</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(exo_clean_flux, <span class="fu">aes</span>(<span class="at">x =</span> pl_insol, <span class="at">y =</span> pl_rade, <span class="at">color =</span> status)) <span class="sc">+</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>() <span class="sc">+</span> </span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">2.2</span>), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.7</span>, <span class="at">y =</span> <span class="dv">50</span>, <span class="at">label =</span> <span class="st">"The Goldilocks Zone"</span>, <span class="at">color =</span> <span class="st">"darkgreen"</span>) <span class="sc">+</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The Solar Energy vs. Size Distribution"</span>,</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Insolation Flux (Earth = 1.0)"</span>,</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Planet Radius (Earth = 1.0)"</span>) <span class="sc">+</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Exoplanets_Analysis_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The small cluster of red dots amongst the green ones sit within the dashed lines and almost flat against the x axis. These clusters highlight both the rarity and the narrow parameter space of Earth-like conditions within the observed exoplanet population.</p>
+<p>Now that the list of most habitable planets has been narrowed down to 24, it’s probably worth looking at the type of stars they orbit. Stars like our Sun are classified as G-type stars and Red Dwarfs, smaller, cooler and more common stars are M-type stars. The full spectral classification ranging, O, B, A, F, G, K, M with O being the hottest and M the coolest.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Join candidates back with the original star data</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>star_analysis <span class="ot">&lt;-</span> exo_data <span class="sc">%&gt;%</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(pl_name <span class="sc">%in%</span> goldilocks_candidates<span class="sc">$</span>name) <span class="sc">%&gt;%</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">name =</span> pl_name, <span class="at">star_type =</span> st_spectype, <span class="at">star_teff =</span> st_teff)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co"># See the count of star types</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(star_analysis<span class="sc">$</span>star_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  K2 V    M V     M1   M1 V   M2 V M2.5 V   M3 V M3.0 V   M3.5     M4 M5.0 V 
+     1      1      1      1      1      3      1      1      1      2      1 
+M5.5 V   M6 V M7.0 V M8.0 V 
+     7      1      2      4 </code></pre>
+</div>
+</div>
+<p>Interpreting the results</p>
+<ul>
+<li><p>The letter represents the star type, in this case M and K and is an indicator of size, small and temperature, M ~ 2400-3700K with K being slightly warmer.</p></li>
+<li><p>The numbers (0-9) are a sub-classification, the higher the number the hotter the star</p></li>
+<li><p>The ‘V’ is the roman numeral so stands for 5. In astronomy this means that the star is in the prime of its life, like our Sun.</p></li>
+</ul>
+<p>So the 24 planets, bar one, are essentially orbiting red dwarfs all in their prime and at various temperatures within their approximate range. This suggests observational bias as these stars are easier for detecting small planets. However, such systems may present challenges for habitability due to stellar activity such as</p>
+<ul>
+<li><p>Stellar flares</p></li>
+<li><p>Tidal locking</p></li>
+<li><p>Radiation exposure</p></li>
+</ul>
+<p>What this means is that instead of finding Earth 2.0 the list consists of ‘Exo-Earths’ orbiting Red Dwarfs.</p>
+</section>
+<section id="the-elite-and-their-stars" class="level3">
+<h3 class="anchored" data-anchor-id="the-elite-and-their-stars">The Elite and their Stars</h3>
+<p>The table below summarises the data for the list of Elite candidates, including their star type.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>final_summary <span class="ot">&lt;-</span> exo_data <span class="sc">%&gt;%</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(pl_name <span class="sc">%in%</span> goldilocks_candidates<span class="sc">$</span>name) <span class="sc">%&gt;%</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">name =</span> pl_name, </span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">star =</span> st_spectype, </span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">planet_radius =</span> pl_rade, </span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">orbital_period =</span> pl_orbper) <span class="sc">%&gt;%</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(planet_radius) <span class="co"># Sort by size</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Save this as your final discovery list</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(final_summary, <span class="st">"Elite_Exoplanet_Candidates.csv"</span>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a><span class="co">#View(final_summary)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the table in the report</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(final_summary) <span class="sc">%&gt;%</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="fu">c</span>(<span class="st">"striped"</span>, <span class="st">"hover"</span>, <span class="st">"condensed"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-candidates" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-candidates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The 36 High-Confidence Habitable Candidates
+</figcaption>
+<div aria-describedby="tbl-candidates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-hover table-condensed cell caption-top table-sm small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">name</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">star</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">planet_radius</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">orbital_period</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Proxima Cen d</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">0.692</td>
+<td style="text-align: right;">5.123380</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRAPPIST-1 d</td>
+<td style="text-align: left;">M8.0 V</td>
+<td style="text-align: right;">0.788</td>
+<td style="text-align: right;">4.049219</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-138 e</td>
+<td style="text-align: left;">M1 V</td>
+<td style="text-align: right;">0.797</td>
+<td style="text-align: right;">38.230000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRAPPIST-1 e</td>
+<td style="text-align: left;">M8.0 V</td>
+<td style="text-align: right;">0.920</td>
+<td style="text-align: right;">6.101013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gliese 12 b</td>
+<td style="text-align: left;">M3.0 V</td>
+<td style="text-align: right;">0.930</td>
+<td style="text-align: right;">12.761418</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TOI-700 e</td>
+<td style="text-align: left;">M2.5 V</td>
+<td style="text-align: right;">0.953</td>
+<td style="text-align: right;">27.809780</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Teegarden's Star c</td>
+<td style="text-align: left;">M7.0 V</td>
+<td style="text-align: right;">1.020</td>
+<td style="text-align: right;">11.416000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Proxima Cen b</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.020</td>
+<td style="text-align: right;">11.184650</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GJ 1002 b</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.030</td>
+<td style="text-align: right;">10.346500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRAPPIST-1 f</td>
+<td style="text-align: left;">M8.0 V</td>
+<td style="text-align: right;">1.045</td>
+<td style="text-align: right;">9.207540</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Teegarden's Star b</td>
+<td style="text-align: left;">M7.0 V</td>
+<td style="text-align: right;">1.050</td>
+<td style="text-align: right;">4.906340</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kepler-1649 c</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.060</td>
+<td style="text-align: right;">19.535270</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TOI-700 d</td>
+<td style="text-align: left;">M2.5 V</td>
+<td style="text-align: right;">1.073</td>
+<td style="text-align: right;">37.423960</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wolf 1069 b</td>
+<td style="text-align: left;">M5.0 V</td>
+<td style="text-align: right;">1.080</td>
+<td style="text-align: right;">15.564000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G 261-6 b</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.100</td>
+<td style="text-align: right;">5.453600</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GJ 1002 c</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.100</td>
+<td style="text-align: right;">21.202000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ross 128 b</td>
+<td style="text-align: left;">M4</td>
+<td style="text-align: right;">1.110</td>
+<td style="text-align: right;">9.865800</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kepler-438 b</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.120</td>
+<td style="text-align: right;">35.233190</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TRAPPIST-1 g</td>
+<td style="text-align: left;">M8.0 V</td>
+<td style="text-align: right;">1.129</td>
+<td style="text-align: right;">12.352446</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GJ 1061 d</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.160</td>
+<td style="text-align: right;">13.066000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-186 f</td>
+<td style="text-align: left;">M1</td>
+<td style="text-align: right;">1.170</td>
+<td style="text-align: right;">129.944100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kepler-1512 b</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.180</td>
+<td style="text-align: right;">20.359726</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GJ 1061 c</td>
+<td style="text-align: left;">M5.5 V</td>
+<td style="text-align: right;">1.190</td>
+<td style="text-align: right;">6.682100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K2-72 e</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.290</td>
+<td style="text-align: right;">24.158868</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-395 c</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.320</td>
+<td style="text-align: right;">34.989262</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TOI-2095 c</td>
+<td style="text-align: left;">M2.5 V</td>
+<td style="text-align: right;">1.330</td>
+<td style="text-align: right;">28.172320</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-442 b</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.340</td>
+<td style="text-align: right;">112.305300</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LP 890-9 c</td>
+<td style="text-align: left;">M6 V</td>
+<td style="text-align: right;">1.367</td>
+<td style="text-align: right;">8.457463</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-1229 b</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.400</td>
+<td style="text-align: right;">86.828989</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kepler-62 f</td>
+<td style="text-align: left;">K2 V</td>
+<td style="text-align: right;">1.410</td>
+<td style="text-align: right;">267.291000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-1126 c</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">1.450</td>
+<td style="text-align: right;">199.668760</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K2-3 d</td>
+<td style="text-align: left;">M V</td>
+<td style="text-align: right;">1.458</td>
+<td style="text-align: right;">44.556030</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">L 98-59 f</td>
+<td style="text-align: left;">M3 V</td>
+<td style="text-align: right;">1.480</td>
+<td style="text-align: right;">23.064000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GJ 273 b</td>
+<td style="text-align: left;">M3.5</td>
+<td style="text-align: right;">1.510</td>
+<td style="text-align: right;">18.649800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kepler-296 e</td>
+<td style="text-align: left;">M2 V</td>
+<td style="text-align: right;">1.530</td>
+<td style="text-align: right;">34.142110</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TOI-715 b</td>
+<td style="text-align: left;">M4</td>
+<td style="text-align: right;">1.550</td>
+<td style="text-align: right;">19.288004</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In the NASA Exoplanet Archive, the Orbital Period is measured in Earth Days, so the top planet, Proxima Cen d orbits its star in just 5.12 days. The stars smaller size and cooler temperature when compared to the Sun allow for the shorter distance between it and the planet allowing for the much shorter ‘year’. To stay in that habitable warmth without being flung into space or falling into the star, the planet needs to travel at incredible speeds in a very tight circle.</p>
+<ul>
+<li><p>The TRAPPIST-1 family (d, e,f and g), are 4 planets from the same system with extremely short orbital periods ranging from 4 to 12 days, which are packed very closely together, visible from the surface of one to the other.</p></li>
+<li><p>Kepler-62 f has an orbital period of 267 days. This will be down to its star being a K-type, larger and warmer than M-type planets, so the habitable zone is further out.</p></li>
+</ul>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Overall, this analysis demonstrates that combining statistical modelling with machine learning can create a powerful framework to identify candidate habitable exoplanets.</p>
+<p>Key findings include:</p>
+<ul>
+<li><p>A strong but non-linear mass–radius relationship</p></li>
+<li><p>Distinct clustering of planetary types</p></li>
+<li><p>A clear transition between rocky and gas-dominated planets</p></li>
+<li><p>Identification of 24 high-priority habitable candidates</p></li>
+</ul>
+<p>However, habitability remains a complex, multi-dimensional problem requiring additional factors that weren’t considered in the project such as:</p>
+<ul>
+<li><p>Atmospheric composition</p></li>
+<li><p>Magnetic fields</p></li>
+<li><p>Geological activity</p></li>
+<li><p>Stellar variability</p></li>
+</ul>
+<p>Any additional investigations should consider these variables to improve the chances of finding a habitable planet.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
